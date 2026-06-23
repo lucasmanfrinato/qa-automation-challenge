@@ -1,0 +1,9 @@
+{
+  "existingSearchTerm": "dress",
+  "missingSearchTerm": "produto_inexistente_qa",
+  "cartProduct": {
+    "id": 1,
+    "name": "Blue Top"
+  },
+  "differentProduct": "Produto incorreto QA"
+}

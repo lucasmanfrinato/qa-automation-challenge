@@ -9,6 +9,7 @@ Projeto de testes Web para o [Automation Exercise](https://www.automationexercis
 - Cucumber/Gherkin com `@badeball/cypress-cucumber-preprocessor`
 - JavaScript
 - esbuild
+- Page Object Model
 
 ## Pré-requisitos
 
@@ -76,8 +77,22 @@ npx cypress run --spec "cypress/e2e/features/login.feature"
 
 - `cypress/e2e/features`: cenários escritos em Gherkin.
 - `cypress/e2e/step_definitions`: implementação dos passos.
+- `cypress/e2e/pages`: Page Objects e clientes reutilizáveis por fluxo.
 - `cypress/fixtures`: massa de dados dos produtos.
-- `cypress/support/commands.js`: comandos reutilizáveis.
+- `cypress/support/commands.js`: reservado para comandos globais reutilizáveis.
+
+## Page Object Model
+
+O projeto utiliza Page Object Model para separar a camada de teste da camada de interação com a aplicação.
+
+- `LoginPage.js`: acesso, preenchimento e validações da página de login.
+- `SearchPage.js`: acesso ao catálogo, busca de produtos e validações de resultado.
+- `ProductDetailsPage.js`: acesso ao detalhe do produto e inclusão no carrinho.
+- `CartPage.js`: validações da tela de carrinho.
+- `CheckoutPage.js`: avanço para checkout e validações da revisão do pedido.
+- `TrelloApiClient.js`: camada reutilizável para chamadas e validações da API do Trello.
+
+Os arquivos de `step_definitions` permanecem responsáveis pela leitura dos dados de teste, chamadas aos métodos dos Page Objects e regras de negócio dos cenários. Seletores e interações diretas com a interface ficam centralizados em `cypress/e2e/pages`.
 
 ## Observação sobre o site utilizado
 

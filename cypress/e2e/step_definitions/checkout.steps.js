@@ -1,4 +1,8 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
+import cartPage from '../pages/CartPage'
+import checkoutPage from '../pages/CheckoutPage'
+import loginPage from '../pages/LoginPage'
+import productDetailsPage from '../pages/ProductDetailsPage'
 
 const validUser = {
   email: 'teste2024@teste.com.br',
@@ -6,32 +10,31 @@ const validUser = {
 }
 
 Given('que estou autenticado para realizar o checkout', () => {
-  cy.login(validUser.email, validUser.password)
-  cy.contains('a', 'Logged in as').should('be.visible')
+  loginPage.visit()
+  loginPage.login(validUser.email, validUser.password)
+  loginPage.shouldShowLoggedUser()
 })
 
 Given('adiciono o produto configurado para finalizar a compra', () => {
   cy.fixture('products').then((fixtureData) => {
-    cy.wrap(fixtureData).as('products')
-    cy.addProductToCart(fixtureData.cartProduct.id)
-    cy.openCartFromModal()
+    productDetailsPage.addProductToCart(fixtureData.cartProduct.id)
+    productDetailsPage.openCartFromModal()
+    cartPage.shouldBeVisible()
   })
 })
 
 When('prossigo para a tela de checkout', () => {
-  cy.get('.check_out').should('be.visible').click()
-  cy.url().should('include', '/checkout')
-  cy.contains('h2', 'Review Your Order').should('be.visible')
+  checkoutPage.proceedFromCart()
 })
 
 Then('devo visualizar o produto configurado na revisão do pedido', () => {
-  cy.get('@products').then((products) => {
-    cy.get('#cart_info').should('contain.text', products.cartProduct.name)
+  cy.fixture('products').then((products) => {
+    checkoutPage.shouldContainProduct(products.cartProduct.name)
   })
 })
 
 Then('não devo visualizar o produto diferente na revisão do pedido', () => {
-  cy.get('@products').then((products) => {
-    cy.get('#cart_info').should('not.contain.text', products.differentProduct)
+  cy.fixture('products').then((products) => {
+    checkoutPage.shouldNotContainProduct(products.differentProduct)
   })
 })

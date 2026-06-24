@@ -16,6 +16,9 @@
     "cypress": "^15.17.0",
     "esbuild": "^0.28.1"
   },
+  "overrides": {
+    "extsprintf": "1.4.1"
+  },
   "cypress-cucumber-preprocessor": {
     "stepDefinitions": "cypress/e2e/step_definitions/**/*.js"
   }

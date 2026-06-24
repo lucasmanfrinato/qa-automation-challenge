@@ -1,23 +1,28 @@
-class CheckoutPage {
+export default class CheckoutPage {
   elements = {
     checkoutButton: () => cy.get('.check_out'),
-    reviewOrderTitle: () => cy.contains('h2', 'Review Your Order'),
+    orderReviewTitle: () => cy.contains('h2', 'Review Your Order'),
     orderSummary: () => cy.get('#cart_info'),
   }
 
-  proceedFromCart() {
-    this.elements.checkoutButton().should('be.visible').click()
-    cy.url().should('include', '/checkout')
-    this.elements.reviewOrderTitle().should('be.visible')
+  actions = {
+    proceedToCheckout: () => {
+      this.elements.checkoutButton().should('be.visible').click()
+    },
   }
 
-  shouldContainProduct(productName) {
-    this.elements.orderSummary().should('contain.text', productName)
-  }
+  assertions = {
+    shouldBeOnCheckoutPage: () => {
+      cy.url().should('include', '/checkout')
+      this.elements.orderReviewTitle().should('be.visible')
+    },
 
-  shouldNotContainProduct(productName) {
-    this.elements.orderSummary().should('not.contain.text', productName)
+    shouldDisplayProductInReview: (productName) => {
+      this.elements.orderSummary().should('contain.text', productName)
+    },
+
+    shouldNotDisplayProductInReview: (productName) => {
+      this.elements.orderSummary().should('not.contain.text', productName)
+    },
   }
 }
-
-export default new CheckoutPage()

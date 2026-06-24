@@ -1,6 +1,6 @@
-class LoginPage {
+export default class LoginPage {
   elements = {
-    title: () => cy.contains('h2', 'Login to your account'),
+    loginTitle: () => cy.contains('h2', 'Login to your account'),
     emailInput: () => cy.get('[data-qa="login-email"]'),
     passwordInput: () => cy.get('[data-qa="login-password"]'),
     loginButton: () => cy.get('[data-qa="login-button"]'),
@@ -9,24 +9,45 @@ class LoginPage {
       cy.contains('.login-form p', 'Your email or password is incorrect!'),
   }
 
-  visit() {
-    cy.visit('/login')
-    this.elements.title().should('be.visible')
+  actions = {
+    visit: () => {
+      cy.visit('/login')
+    },
+
+    fillEmail: (email) => {
+      this.elements.emailInput().clear().type(email)
+    },
+
+    fillPassword: (password) => {
+      this.elements.passwordInput().clear().type(password, { log: false })
+    },
+
+    clickLoginButton: () => {
+      this.elements.loginButton().click()
+    },
+
+    loginWithCredentials: (email, password) => {
+      this.actions.fillEmail(email)
+      this.actions.fillPassword(password)
+      this.actions.clickLoginButton()
+    },
+
+    loginWithValidCredentials: (email, password) => {
+      this.actions.loginWithCredentials(email, password)
+    },
   }
 
-  login(email, password) {
-    this.elements.emailInput().clear().type(email)
-    this.elements.passwordInput().clear().type(password, { log: false })
-    this.elements.loginButton().click()
-  }
+  assertions = {
+    shouldDisplayLoginPage: () => {
+      this.elements.loginTitle().should('be.visible')
+    },
 
-  shouldShowLoggedUser() {
-    this.elements.loggedUserLink().should('be.visible')
-  }
+    shouldDisplayLoggedUser: () => {
+      this.elements.loggedUserLink().should('be.visible')
+    },
 
-  shouldShowInvalidCredentialsMessage() {
-    this.elements.invalidCredentialsMessage().should('be.visible')
+    shouldDisplayInvalidCredentialsMessage: () => {
+      this.elements.invalidCredentialsMessage().should('be.visible')
+    },
   }
 }
-
-export default new LoginPage()

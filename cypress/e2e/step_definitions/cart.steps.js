@@ -1,26 +1,29 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
-import cartPage from '../pages/CartPage'
-import productDetailsPage from '../pages/ProductDetailsPage'
+import CartPage from '../pages/CartPage'
+import ProductDetailsPage from '../pages/ProductDetailsPage'
+
+const cartPage = new CartPage()
+const productDetailsPage = new ProductDetailsPage()
 
 Given('que adiciono o produto configurado ao carrinho', () => {
   cy.fixture('products').then((fixtureData) => {
-    productDetailsPage.addProductToCart(fixtureData.cartProduct.id)
+    productDetailsPage.actions.addProductToCart(fixtureData.cartProduct.id)
   })
 })
 
 When('acesso o carrinho de compras', () => {
-  productDetailsPage.openCartFromModal()
-  cartPage.shouldBeVisible()
+  productDetailsPage.actions.openCartFromModal()
+  cartPage.assertions.shouldBeOnCartPage()
 })
 
 Then('o produto configurado deve aparecer no carrinho', () => {
   cy.fixture('products').then((products) => {
-    cartPage.shouldContainProduct(products.cartProduct.name)
+    cartPage.assertions.shouldDisplayProduct(products.cartProduct.name)
   })
 })
 
 Then('o produto diferente não deve aparecer no carrinho', () => {
   cy.fixture('products').then((products) => {
-    cartPage.shouldNotContainProduct(products.differentProduct)
+    cartPage.assertions.shouldNotDisplayProduct(products.differentProduct)
   })
 })

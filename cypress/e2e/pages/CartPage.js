@@ -1,19 +1,21 @@
-class CartPage {
+export default class CartPage {
   elements = {
     cartInfo: () => cy.get('#cart_info'),
   }
 
-  shouldBeVisible() {
-    cy.url().should('include', '/view_cart')
-  }
+  actions = {}
 
-  shouldContainProduct(productName) {
-    this.elements.cartInfo().should('contain.text', productName)
-  }
+  assertions = {
+    shouldBeOnCartPage: () => {
+      cy.url().should('include', '/view_cart')
+    },
 
-  shouldNotContainProduct(productName) {
-    this.elements.cartInfo().should('not.contain.text', productName)
+    shouldDisplayProduct: (productName) => {
+      this.elements.cartInfo().should('contain.text', productName)
+    },
+
+    shouldNotDisplayProduct: (productName) => {
+      this.elements.cartInfo().should('not.contain.text', productName)
+    },
   }
 }
-
-export default new CartPage()

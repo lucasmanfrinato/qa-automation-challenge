@@ -1,4 +1,4 @@
-class SearchPage {
+export default class SearchPage {
   elements = {
     allProductsTitle: () => cy.contains('h2', 'All Products'),
     searchInput: () => cy.get('#search_product'),
@@ -8,29 +8,45 @@ class SearchPage {
     productList: () => cy.get('.features_items'),
   }
 
-  visit() {
-    cy.visit('/products')
-    this.elements.allProductsTitle().should('be.visible')
+  actions = {
+    visitProductsCatalog: () => {
+      cy.visit('/products')
+    },
+
+    fillSearchInput: (productName) => {
+      this.elements.searchInput().clear().type(productName)
+    },
+
+    clickSearchButton: () => {
+      this.elements.searchButton().click()
+    },
+
+    searchProduct: (productName) => {
+      this.actions.fillSearchInput(productName)
+      this.actions.clickSearchButton()
+    },
   }
 
-  searchFor(productName) {
-    this.elements.searchInput().clear().type(productName)
-    this.elements.searchButton().click()
-    this.elements.searchedProductsTitle().should('be.visible')
-  }
+  assertions = {
+    shouldDisplayProductsCatalog: () => {
+      this.elements.allProductsTitle().should('be.visible')
+    },
 
-  shouldShowResultsRelatedTo(productName) {
-    const productNameExpression = new RegExp(Cypress._.escapeRegExp(productName), 'i')
+    shouldDisplaySearchedProductsTitle: () => {
+      this.elements.searchedProductsTitle().should('be.visible')
+    },
 
-    this.elements.searchedProductsTitle().should('be.visible')
-    this.elements.productNames().should('have.length.greaterThan', 0)
-    cy.contains('.productinfo p', productNameExpression).should('be.visible')
-  }
+    shouldDisplayResultsRelatedToProduct: (productName) => {
+      const productNameRegex = new RegExp(Cypress._.escapeRegExp(productName), 'i')
 
-  shouldShowNoResults() {
-    this.elements.searchedProductsTitle().should('be.visible')
-    this.elements.productList().find('.productinfo').should('not.exist')
+      this.assertions.shouldDisplaySearchedProductsTitle()
+      this.elements.productNames().should('have.length.greaterThan', 0)
+      cy.contains('.productinfo p', productNameRegex).should('be.visible')
+    },
+
+    shouldDisplayNoResults: () => {
+      this.assertions.shouldDisplaySearchedProductsTitle()
+      this.elements.productList().find('.productinfo').should('not.exist')
+    },
   }
 }
-
-export default new SearchPage()

@@ -77,7 +77,8 @@ npx cypress run --spec "cypress/e2e/features/login.feature"
 
 - `cypress/e2e/features`: cenários escritos em Gherkin.
 - `cypress/e2e/step_definitions`: implementação dos passos.
-- `cypress/e2e/pages`: Page Objects e clientes reutilizáveis por fluxo.
+- `cypress/e2e/pages`: Page Objects reutilizáveis para fluxos Web.
+- `cypress/e2e/services`: clientes reutilizáveis para fluxos que não representam páginas Web.
 - `cypress/fixtures`: massa de dados dos produtos.
 - `cypress/support/commands.js`: reservado para comandos globais reutilizáveis.
 
@@ -91,6 +92,14 @@ O projeto utiliza Page Object Model para separar a camada de teste da camada de 
 - `CartPage.js`: validações da tela de carrinho.
 - `CheckoutPage.js`: avanço para checkout e validações da revisão do pedido.
 - `TrelloApiClient.js`: camada reutilizável para chamadas e validações da API do Trello.
+
+As Pages são classes explícitas exportadas sem instância global. Cada step instancia a classe necessária com `new`, por exemplo `const loginPage = new LoginPage()`.
+
+Todas as Pages seguem a estrutura:
+
+- `elements`: seletores da página.
+- `actions`: ações e interações com a interface.
+- `assertions`: validações da página.
 
 Os arquivos de `step_definitions` permanecem responsáveis pela leitura dos dados de teste, chamadas aos métodos dos Page Objects e regras de negócio dos cenários. Seletores e interações diretas com a interface ficam centralizados em `cypress/e2e/pages`.
 

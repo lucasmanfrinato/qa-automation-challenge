@@ -1,28 +1,35 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
-import searchPage from '../pages/SearchPage'
+import SearchPage from '../pages/SearchPage'
+
+const searchPage = new SearchPage()
 
 Given('que acesso o catálogo de produtos', () => {
-  searchPage.visit()
+  searchPage.actions.visitProductsCatalog()
+  searchPage.assertions.shouldDisplayProductsCatalog()
 })
 
 When('busco pelo produto existente configurado', () => {
   cy.fixture('products').then((products) => {
-    searchPage.searchFor(products.existingSearchTerm)
+    searchPage.actions.searchProduct(products.existingSearchTerm)
+    searchPage.assertions.shouldDisplaySearchedProductsTitle()
   })
 })
 
 When('busco pelo produto inexistente configurado', () => {
   cy.fixture('products').then((products) => {
-    searchPage.searchFor(products.missingSearchTerm)
+    searchPage.actions.searchProduct(products.missingSearchTerm)
+    searchPage.assertions.shouldDisplaySearchedProductsTitle()
   })
 })
 
 Then('devo visualizar resultados relacionados à busca', () => {
   cy.fixture('products').then((products) => {
-    searchPage.shouldShowResultsRelatedTo(products.existingSearchTerm)
+    searchPage.assertions.shouldDisplayResultsRelatedToProduct(
+      products.existingSearchTerm,
+    )
   })
 })
 
 Then('nenhum produto deve ser retornado', () => {
-  searchPage.shouldShowNoResults()
+  searchPage.assertions.shouldDisplayNoResults()
 })

@@ -1,18 +1,21 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
-import loginPage from '../pages/LoginPage'
+import LoginPage from '../pages/LoginPage'
+
+const loginPage = new LoginPage()
 
 Given('que acesso a página de login', () => {
-  loginPage.visit()
+  loginPage.actions.visit()
+  loginPage.assertions.shouldDisplayLoginPage()
 })
 
 When('informo o e-mail {string} e a senha {string}', (email, password) => {
-  loginPage.login(email, password)
+  loginPage.actions.loginWithCredentials(email, password)
 })
 
 Then('devo visualizar que estou autenticado', () => {
-  loginPage.shouldShowLoggedUser()
+  loginPage.assertions.shouldDisplayLoggedUser()
 })
 
 Then('devo visualizar a mensagem de credenciais incorretas', () => {
-  loginPage.shouldShowInvalidCredentialsMessage()
+  loginPage.assertions.shouldDisplayInvalidCredentialsMessage()
 })
